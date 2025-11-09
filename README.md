@@ -1,36 +1,97 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Resum8 - AI Resume Parser
+
+An AI-powered resume parser that analyzes your resume PDF and provides:
+- **Role Suggestions**: Personalized job role recommendations with match scores
+- **Resume Improvements**: Actionable feedback categorized by priority
+- **Company Links**: Relevant companies and job postings that match your profile
+
+## Features
+
+- 📄 PDF resume upload with drag-and-drop support
+- 🤖 AI-powered analysis using XAI Grok
+- 🎯 Role matching with match scores and reasoning
+- ✨ Prioritized improvement suggestions
+- 🔗 Company and job posting recommendations
 
 ## Getting Started
 
-First, run the development server:
+### Prerequisites
+
+- Node.js 18+ or Bun
+- XAI API key ([Get one here](https://console.x.ai))
+
+### Installation
+
+1. Install dependencies:
+
+```bash
+npm install
+# or
+pnpm install
+# or
+bun install
+```
+
+2. Set up environment variables:
+
+Copy `.env.example` to `.env` and add your XAI API key:
+
+```bash
+cp .env.example .env
+```
+
+Edit `.env`:
+```
+XAI_API_KEY=your_xai_api_key_here
+```
+
+3. Run the development server:
 
 ```bash
 npm run dev
-# or
-yarn dev
 # or
 pnpm dev
 # or
 bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+4. Open [http://localhost:3000](http://localhost:3000) in your browser.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Usage
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+1. Upload your resume PDF by dragging and dropping it or clicking to browse
+2. Wait for the AI to analyze your resume
+3. Review the personalized recommendations:
+   - **Recommended Roles**: See which job titles match your experience
+   - **Resume Improvements**: Get specific suggestions to improve your resume
+   - **Relevant Companies**: Find companies and job postings that align with your profile
 
-## Learn More
+## Tech Stack
 
-To learn more about Next.js, take a look at the following resources:
+- **Next.js 16** - React framework
+- **TypeScript** - Type safety
+- **Tailwind CSS v4** - Styling
+- **pdf-parse** - PDF text extraction
+- **XAI Grok** - AI analysis
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Project Structure
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+```
+app/
+  ├── components/
+  │   ├── ResumeUpload.tsx    # PDF upload component
+  │   └── ResumeResults.tsx    # Results display component
+  ├── api/
+  │   ├── parse-pdf/          # PDF parsing endpoint
+  │   └── analyze-resume/     # AI analysis endpoint
+  ├── page.tsx                 # Main page
+  └── layout.tsx               # Root layout
+```
 
-## Deploy on Vercel
+## Environment Variables
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+- `XAI_API_KEY` - Your XAI API key (required)
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## License
+
+MIT
